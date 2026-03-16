@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Campus Lost & Found</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<h1>Campus Lost & Found Portal</h1>
+
+<a href="/logout">Logout</a>
+
+<h2>Report an Item</h2>
+
+<form action="/add" method="POST">
+
+<input type="text" name="itemName" placeholder="Item Name" required>
+
+<input type="text" name="location" placeholder="Location" required>
+
+<textarea name="description" placeholder="Description"></textarea>
+
+<select name="status" required>
+<option value="">Select Status</option>
+<option value="lost">Lost</option>
+<option value="found">Found</option>
+</select>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<hr>
+
+<h2>Recent Listings</h2>
+
+{% for item in items %}
+
+<div class="card">
+
+<h3>{{ item.name }}</h3>
+
+<p><b>Status:</b> {{ item.status }}</p>
+
+<p><b>Location:</b> {{ item.location }}</p>
+
+<p>{{ item.description }}</p>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>
